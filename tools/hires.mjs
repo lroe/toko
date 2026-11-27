@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core';
+const browser = await chromium.launch({ executablePath: '/home/jeevankumar/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome', headless: true, args: ['--no-sandbox','--disable-dev-shm-usage'] });
+const page = await browser.newPage({ viewport: { width: 2560, height: 1440 }, deviceScaleFactor: 1 });
+await page.goto('http://127.0.0.1:4173/preview/?capture=1&t=770&scale=1.333', { waitUntil: 'load' });
+await page.waitForFunction(() => window.__state && window.__state().ready, null, { timeout: 30000 });
+await page.waitForTimeout(500);
+console.log(await page.evaluate(() => ({ w: document.querySelector('#stage').width, h: document.querySelector('#stage').height, css: document.querySelector('#stage').clientWidth })));
+await page.locator('#stage').screenshot({ path: 'stills/hires_gini_2k.png' });
+await page.goto('http://127.0.0.1:4173/preview/?capture=1&t=276&scale=2', { waitUntil: 'load' });
+await page.waitForTimeout(500);
+console.log(await page.evaluate(() => ({ w: document.querySelector('#stage').width, h: document.querySelector('#stage').height })));
+await page.locator('#stage').screenshot({ path: 'stills/hires_tamil_4k.png' });
+await browser.close();

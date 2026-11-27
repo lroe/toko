@@ -1,0 +1,11 @@
+node_modules/
+stills/
+render/work/
+render/chunks/
+render/*.mp4
+*.mp4
+*.log
+skill_original.md
+skill.md
+.gemini_key
+.env

@@ -1,0 +1,213 @@
+Imagine two friends sitting next to each other. They've got the same laptop, the same AI app open. They both type the exact same question — one types it in English, the other in Tamil.
+
+The English speaker gets a reply in two seconds. Costs them a fraction of a penny.
+
+The Tamil speaker? They asked the exact same thing, to the exact same AI — but their reply takes four times longer. And they get charged four times more.
+
+Nobody coded "charge Tamil speakers more." There's no checkbox for that. It happens because of a tiny, invisible machine sitting at the front door of every large language model on the planet.
+
+A machine that almost nobody talks about.
+
+It's called a tokenizer.
+
+And a team of researchers just figured out how to fix it. The change is so small you could explain it over coffee.
+
+Today I want to walk you through why the tokenizer we've all been using for years has a hidden unfairness baked right into how it's trained, and how one surprisingly simple change made it almost completely fair. It doesn't slow down inference, it doesn't hurt model quality, and you don't have to touch your model architecture at all.
+
+If you've ever shipped a multilingual app or just called from-pretrained without thinking twice about what happens at step one, this is worth paying attention to.
+
+Now, if you build with LLMs, you already know the basics of tokenization. You pass text in, the tokenizer splits it into chunks from a fixed vocabulary, maps those chunks to IDs, and feeds them to the model. Simple enough.
+
+Where things get interesting is how that vocabulary gets built in the first place.
+
+Almost every major model you've used — GPT, LLaMA, Gemma — relies on Byte Pair Encoding, or BPE. And BPE starts from the ground floor: raw bytes. There are 256 possible byte values, and since every character in every language on Earth — English, Chinese, Arabic, even emojis — is just a sequence of those bytes, starting at bytes guarantees you never hit an unknown-token error.
+
+From there, BPE builds its dictionary of, say, 128,000 subwords by running a loop. It scans the training corpus, finds whichever two adjacent pieces show up next to each other the most often, glues them together into a new token, adds it to the vocabulary, and repeats.
+
+That ordered list of "glue this pair together" rules is the merge table. And at inference time, your tokenizer just replays those exact merges in order.
+
+So far, totally standard. Nothing looks broken.
+
+But when you actually watch BPE run that loop on real multilingual data, a massive problem shows up almost immediately. And the worst part is, it's not a bug. This is the algorithm doing literally what we asked it to do.
+
+Let's watch BPE train from the very beginning.
+
+Say we're a big AI company. We've scraped the internet, billions of web pages in dozens of languages. English, Spanish, French, German, Hindi, Tamil, Yoruba, Korean, the whole spread.
+
+We dump all of that text into a giant pile and tell BPE, "Here's your training data. You have a budget of 128,000 merges. Build us the best dictionary you can."
+
+BPE looks at this pile and asks its one question. The only question it ever asks.
+
+"Across this entire pile, which two pieces are sitting next to each other the most times?"
+
+Step one. BPE scans billions of pages and counts. And the winner is T next to H. Because T-H appears in "the," "that," "this," "them," "think," "through," basically every other English word. And English dominates the internet.
+
+Merge number one. T plus H becomes T-H. Added to the dictionary.
+
+Step two. BPE scans again. Winner: T-H plus E becomes T-H-E. Of course. It's the most common word in English.
+
+Step three: I-N. Step four: A-N. Step fifty: T-I-O-N. Step two hundred: M-E-N-T.
+
+Notice a pattern?
+
+Thousands of merges in, and BPE has been building pieces for English. And French. And Spanish. And German. Because those are the languages that dominate the internet.
+
+Meanwhile, somewhere at the bottom of that giant pile, there's Tamil text. And Bengali. And Yoruba. And Telugu. These languages have way less data online. So their byte pairs, the common combos in their writing, keep losing the popularity contest.
+
+Merge after merge after merge, BPE picks the globally most popular pair. And the globally most popular pair is almost always from a language that already has tons of data.
+
+By the time we've used up all 128,000 merge slots, the dictionary is completely lopsided.
+
+English text gets chunked into nice big efficient pieces. The word "understanding" might be just one or two tokens — it's cheap to process and runs fast.
+
+But a common everyday word in Tamil, something a five-year-old would say, might get shredded into eight or ten tiny byte fragments. Because the dictionary just never learned chunks for it.
+
+Both sentences mean the exact same thing. But the Tamil version costs four times more tokens.
+
+And in AI, tokens are literally money. APIs charge per token. The time it takes to get a response grows with the token count. Even the AI's ability to think, that context window everyone talks about, is measured in tokens. If your language eats more tokens per sentence, you get less thinking room, slower answers, and bigger bills.
+
+The researchers who wrote this paper gave this a name. They called it the Tokenization Tax.
+
+A hidden surcharge you pay — not because you did anything wrong, not because your language is somehow harder — but because the dictionary was built by a popularity contest your language was never going to win.
+
+Now you might be thinking, "Well just balance the training data. Give every language equal amounts."
+
+The researchers actually tried that. And it made things worse. When you artificially inflate small languages to match English, you force the tokenizer to learn from a fake mixture that doesn't match the real internet. The dictionary fills up with weird niche patterns, and everyone's compression gets worse. Including the small languages you were trying to help.
+
+Balancing the data is too blunt. The problem isn't the data. The problem is the rule.
+
+And that brings us to what this team of researchers actually did. They asked a question that feels kind of obvious once you hear it, and you sort of wonder why nobody tried it years ago.
+
+Remember, Classical BPE asks one question at every merge step. "Who's the most popular pair across the entire pile?"
+
+The researchers at EPFL and the University of Zurich asked a different question.
+
+"Who is currently struggling the most, and what pair would help them?"
+
+That's the whole idea. Really. That's it.
+
+They called it Parity-Aware BPE. And the actual change to the algorithm is surprisingly small. Here's how it works.
+
+At every merge step, instead of scanning the entire data pile and picking the globally most frequent pair, Parity-Aware BPE does this:
+
+Step one. Check the scoreboard. Look at every language and measure how well the current dictionary is compressing it. Compression just means efficiency here. How many tokens does it take to represent a standard sentence? Fewer tokens means better compression. Find the language that is currently doing the worst. The one at the very bottom of the scoreboard.
+
+Step two. Listen to that language. Look at only that struggling language's text and ask, "Within this language, what pair shows up most often?" That pair gets merged.
+
+Step three. Share it. And this is the part I love. Even though we picked the merge based on Tamil's needs, we apply it across every language. So if Tamil's most common pair also shows up in Malayalam or Hindi or even English, everyone benefits from it. We're not building a bunch of separate little dictionaries. We're building one shared dictionary, but we're making sure the struggling language actually gets a say at every step.
+
+Step four. Repeat. Go back to step one. Check the scoreboard again. Maybe now Yoruba is at the bottom. So Yoruba gets to pick the next merge. Then maybe Bengali. Then Korean. The focus keeps shifting to whoever currently needs it most.
+
+Think about it like a teacher in a classroom.
+
+Classical BPE is a teacher who always calls on the kid with the most raised hands. The loudest, most enthusiastic student. That kid keeps getting smarter. The quiet kids in the back never get a turn.
+
+Parity-Aware BPE is a teacher who keeps an eye on the whole room and calls on the student who's falling behind. Not forever. Just until they catch up a little. Then someone else falls behind, and the teacher shifts over to them.
+
+By the end of the year, everyone in the class is at roughly the same level.
+
+Now, there's a tricky problem the researchers had to solve before any of this could work. It has to do with comparing apples to oranges.
+
+How do you even figure out which language is doing the worst? You can't just count bytes, because different writing systems use different numbers of bytes per character.
+
+An English letter like A takes one byte. A Chinese character like the one for "good" takes three bytes. A Hindi character also takes three bytes. So a Chinese sentence looks like it has way more raw data even when it says the same thing as a short English sentence.
+
+So the researchers did something smart. They grabbed a small dataset, about a thousand sentences, where every sentence had been professionally translated into all the languages. The meaning is identical across the board — it's just written in different languages.
+
+Now you can actually compare fairly. Sentence number 42 says the same thing in English and Tamil and Korean. So if the English version turns into 8 tokens and the Tamil version turns into 32 tokens, that gap is real. It's not just an artifact of how bytes work.
+
+And you don't even need a huge translated dataset. They tested it, and even 100 translated sentences was enough to get most of the benefit. That's nothing. That's an afternoon of work.
+
+Now, the researchers knew the pure version of this idea would run into trouble in the real world. So they built three safety nets.
+
+Safety net number one: the hybrid approach.
+
+Say you're a company and 80 percent of your users speak English. You don't want to spend the first thousand merges helping Yoruba before you've even learned basic English chunks like "the" and "ing."
+
+Totally fair. The hybrid approach lets you run Classical BPE for the first half of your merges, grab all the high-value global stuff, and then flip over to Parity-Aware mode for the second half.
+
+Think of it like a DJ set. First hour is crowd-pleasers, the hits everyone loves. Second hour is deep cuts, the tracks that give the smaller fanbases their moment.
+
+Safety net number two: the timeout rule.
+
+They found a funny bug in early testing.
+
+There's a step that happens before BPE even starts, called pre-tokenization. The system splits text at spaces. Some languages hit a wall where they're already compressed down to their word boundaries and no further merges can help them. They're as compact as they're going to get.
+
+But if that language still has the worst compression score? The algorithm keeps picking it. Over and over. Merge after merge, spending resources on a language that physically cannot improve anymore, while every other language is starving for attention.
+
+The fix is a simple timeout. They track the last 100 merges and say, "No single language can take up more than roughly one-fifteenth of this window." If a language hogs too many turns, it sits out and someone else gets a chance.
+
+They tried window sizes from 50 to 200 and found it barely matters. It just works. You don't have to fiddle with it.
+
+Safety net number three: the "no translations available" mode.
+
+What if you're training a tokenizer on data that just can't be translated? Like Python code. Or math. Or a mix of languages where nobody ever made a parallel translation dataset.
+
+For that case, the researchers built a fallback. Instead of measuring compression on a translated dataset, the developer just sets target goals. Like, "I want English compressed to roughly this level and Chinese to roughly this level." The algorithm picks whichever language is furthest below its goal.
+
+It's not as sharp as the full version. Unfairness drops by about 40 percent instead of 89. But when you've got nothing else, it's a solid backup.
+
+Alright. The theory sounds great. But here's the thing with tokenizers. You can make a tokenizer look incredible on paper, gorgeous compression charts, perfectly even stats, and then you train an actual AI model with it and the whole thing falls apart.
+
+The tokenizer is the foundation. If you mess with the foundation, you might crack the building.
+
+So the researchers didn't just show charts. They went all in.
+
+They trained full-sized AI models. 3 billion parameters, same architecture as LLaMA, on 100 billion tokens of real web data. They used 256 of NVIDIA's most powerful GPUs running for 18 hours straight per model. They were not messing around.
+
+And then they tested those models on 12 different benchmark tests across 22 languages. Reading comprehension. Common sense reasoning. Logic. High school exams from multiple countries.
+
+Here's what came out.
+
+The fairness score. There's this number borrowed from economics called the Gini coefficient — it measures how unequal something is. A zero means everyone is treated the same, and a one means things are as lopsided as they can get.
+
+Classical BPE scored 0.064. Not great.
+
+Parity-Aware BPE? 0.007.
+
+That's an 89 percent drop in inequality. The compression rates across 30 languages, which used to look like a jagged mountain range, some languages way up high, others down in the gutter, turned into a nearly flat line. Almost level across the board.
+
+The efficiency score. Did making it fair wreck the compression? Did the big languages suffer?
+
+No. Global compression rate was basically the same. Classical BPE: 0.0275. Parity-Aware BPE: 0.0276. If anything, it was a hair better.
+
+The vocabulary utilization. This one surprised me. In Classical BPE, a third of the dictionary was basically dead weight. Tokens that never showed up for some languages. Wasted slots sitting there doing nothing.
+
+Parity-Aware BPE pushed utilization from 67 percent up to almost 72 percent. It's not just fairer. It's actually using the dictionary better too.
+
+And the big question. Did it make the AI dumber?
+
+Across 22 languages and 12 benchmarks, the Parity-Aware model scored higher in 14 languages, a bit lower in 6, and tied in 2. And almost every single difference was within the margin of error. Statistically, a wash.
+
+Even English, the language that supposedly benefits the most from the old system, actually ticked up slightly. 43.04 percent to 44.15 percent.
+
+Tamil went up. Telugu went up. German jumped noticeably. Korean held steady.
+
+The researchers also checked something called perplexity, which is basically a measure of how confused the model gets when reading text. Under Classical BPE, there were ugly spikes. Certain languages would trip the model up way more than others. Under Parity-Aware BPE, those spikes smoothed out. The model handled every language about the same.
+
+The quality didn't drop, the model didn't slow down, and the code is already up on HuggingFace — you can go use it today.
+
+Alright. Let me pull back and talk about what this actually means.
+
+There are roughly 7,000 languages spoken on this planet. The internet, where AI gets almost all of its training data, is overwhelmingly English. And the tool sitting between human language and AI was designed to serve the most popular language first and figure out the rest later.
+
+So billions of people around the world, people who speak Tamil, Yoruba, Bengali, Swahili, Telugu, and dozens of other languages, have been quietly paying more, waiting longer, and getting worse responses from AI. Nobody planned it that way. It just happened because the very first step of the pipeline was optimized for a global average — and global averages always favor whoever already has the most.
+
+What this team showed is you don't need some massive overhaul to fix it. You don't need a new type of neural network. You don't need to rebalance the internet. You don't even need to slow anything down.
+
+You just change who gets to pick the next merge.
+
+Instead of always asking "what helps the crowd," you ask "what helps the person who's struggling most right now."
+
+Just one rule change. And it cut the inequality by 89 percent.
+
+Now I should be honest. The researchers are upfront about what they haven't cracked yet.
+
+This was tested on models up to 3 billion parameters. Nobody knows yet how it plays with the really massive models, the 70 billion or 400 billion parameter ones. They tested it on natural language, not code, not math, not images. And the system works best when you have that small set of translated sentences to compare languages properly. When you don't have that, the fallback works, but it's not perfect.
+
+But the work is done. The idea is out. The code is public.
+
+If you build with LLMs, that's the real takeaway here. The part of the pipeline we treat as boilerplate — that single line where you load a tokenizer and move on to the cool Transformer stuff — is quietly deciding who gets fast, cheap, smart AI and who pays a four-times tax on every prompt.
+
+We've been treating it like a solved problem. Turns out, one small change to how we build that merge table fixes most of it.

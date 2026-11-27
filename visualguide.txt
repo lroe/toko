@@ -1,0 +1,61 @@
+VISUAL GUIDE — Parity-Aware BPE Video Essay
+=============================================
+
+HOOK [0:00 – 1:00]
+-------------------
+- Two people sitting side by side at identical laptops. Same app, same AI chatbot, same question typed out — one in English, one in Tamil.
+- The Tamil user's bill literally inflates on screen while the English user's stays tiny.
+- Beat / pause (1-2 seconds of silence).
+- Title card drops in: paper name + "89% fairer" stat overlay.
+
+PART 1: THE BPE REFRESH [1:00 – 3:30]
+---------------------------------------
+- A developer's IDE / terminal showing `AutoTokenizer.from_pretrained(...)` highlighted at line 1 of an LLM pipeline.
+- Quick visual of raw text -> 256 byte grid (`0..255`, supporting English, Chinese, Arabic, emojis with zero `<UNK>`).
+- Clean animation of the BPE training loop: scan corpus -> count adjacent pairs -> glue most frequent pair -> append to 128k merge table -> repeat.
+- Sentence getting tokenized by replaying the merge table in order into colored token IDs.
+
+PART 2: THE POPULARITY CONTEST [5:30 – 9:30]
+----------------------------------------------
+- A giant, messy pile of text in many languages and scripts. A clipboard-holding BPE character standing in front of it.
+- "th" getting stamped into a golden merge card with a satisfying stamp animation.
+- Fast-forward montage: English word pieces stacking up on a dictionary shelf. The shelf visibly filling up with Latin-script pieces while other scripts have almost no shelf space.
+- An animated election / talent show: English word pieces keep winning votes. Tamil and Yoruba pieces keep raising their hands in the audience but never getting called on stage. The dictionary shelf is roughly 80% filled with Latin-script pieces.
+- Side-by-side comparison: the word "Understanding" shown as 1 big green block; its Tamil equivalent shown as 8 small red shards.
+- A context-window meter labeled "128k tokens." Show the English user fitting an entire essay inside the meter. The Tamil user barely fits a paragraph before the meter fills up and turns red.
+
+PART 3: THE ONE-LINE FIX [9:30 – 13:30]
+-----------------------------------------
+- Two side-by-side flowcharts. Left: Classical BPE (merge selection = "pick global most frequent"). Right: Parity-Aware BPE (merge selection = "pick worst-compressed language's most frequent"). Only the selection step differs — highlight it in green.
+- A leaderboard / scoreboard of 30 languages. English at the top (high compression, green). Tamil at the bottom (low compression, red). Tamil flashes — it's the focus language this round.
+- The merge radiating outward from Tamil text into all other languages, like ripples spreading across a pond.
+- Animated classroom: a teacher scanning the room, spotting the struggling student at the back, walking over and helping them, then looking around and shifting to the next student who needs help.
+- Byte-size comparison infographic: English letter "a" = 1 byte. Chinese character 好 = 3 bytes. Hindi character = 3 bytes. Same meaning, completely different raw sizes.
+- Small translated dataset visual: a grid of numbered sentences (1–1000) in multiple language columns, all aligned. Sentence #42 highlighted across English, Tamil, Korean columns.
+
+SAFETY NET #1 — HYBRID [~11:30]
+- A DJ mixer board with a slider labeled "Global ←→ Parity." The slider moves to the halfway point.
+
+SAFETY NET #2 — TIMEOUT [~12:00]
+- One language character raising its hand frantically in every round but a "timeout" badge appears and it has to sit down. Other languages finally get a turn.
+
+SAFETY NET #3 — NO TRANSLATIONS MODE [~12:45]
+- A developer typing target compression numbers into a config file. No translated dataset visible. A simplified version of the scoreboard with ratio bars.
+
+PART 4: THE MOMENT OF TRUTH [13:30 – 17:00]
+---------------------------------------------
+- A datacenter. Rows of GPUs with status lights. A progress bar crawling from 0 to 100 billion tokens.
+- Results appearing like a scoreboard, one line at a time:
+  • Gini bar chart dropping from 0.064 to 0.007. An "89% reduction" banner unfurls.
+  • Mountain-range bar chart (Classical BPE per-language compression, jagged peaks and valleys) morphing into a flat plateau (Parity-Aware BPE).
+  • A bookshelf where 1/3 of the books are gathering dust → same shelf with almost every book actively used.
+  • A before/after grid of 22 country flags with accuracy scores. Green up-arrows for improvements, tiny yellow dots for negligible changes. No red arrows.
+  • A heart-rate-monitor-style chart: Classical BPE line has wild, irregular spikes; Parity-Aware BPE line is a smooth, steady rhythm.
+
+PART 5: WHAT THIS ACTUALLY MEANS [17:00 – 19:00]
+--------------------------------------------------
+- Calm, clean frame. Just the presenter / narrator visual.
+- A world map with ~7,000 language dots. Most of the internet mass concentrated over English-speaking regions. Smaller dots fading in across Africa, South Asia, Southeast Asia.
+- Beat / pause (1-2 seconds).
+- Paper title card one final time. Links to paper and HuggingFace repo displayed below.
+- Fade to black. Paper citation. HuggingFace link. End card.
