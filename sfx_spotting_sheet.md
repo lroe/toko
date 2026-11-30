@@ -9,7 +9,7 @@
 - Read `preview/js/scenes/*.js`, `preview/js/data/timeline.js`, `SCENEMAP.md`, and the narration script.
 - Used the scene-local `at()` cues to place every hit on the spoken phrase, then converted to 30 fps frames.
 - Kept only key visual state changes, data-flow starts, errors, resolutions, transitions, and metaphors. Minor text reveals are left silent.
-- **75 rows, 62 P1 + 13 P2.** P1 ships by default. P2 is optional texture if a section feels empty; drop P2 before adding more sound.
+- **75 rows, 62 P1 + 13 P2.** The reference mix uses all 75. P1 is the safe core; P2 is optional texture that can be dropped for a leaner mix.
 - Rapid clusters are one row with multiple internal hits. They get seeded pitch/gain variation at mix time, not new files.
 
 ## Voice and mix targets
