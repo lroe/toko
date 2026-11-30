@@ -25,7 +25,7 @@ License: https://creativecommons.org/publicdomain/zero/1.0/
 
 Generated locally with [earshot](https://github.com/Leonxlnx/earshot) 1.0.0 (MIT):
 
-`ui_marimba_pluck`, `ui_click_muted`, `ui_tick_soft`, `ui_latch`, `success_chime2`, `error_thud`, `error_crackle`, `coin_soft`, `riser_soft`, `boom_low`, `cup_soft`, `scratch_soft`.
+`ui_marimba_pluck`, `ui_click_muted`, `ui_tick_soft`, `ui_latch`, `success_chime2`, `error_thud`, `error_crackle`, `coin_soft`, `riser_soft`, `boom_low`, `cup_soft`, `scratch_soft` (placeholder; swap with a CC0 scratch if it sounds synthetic).
 
 ## Mix
 

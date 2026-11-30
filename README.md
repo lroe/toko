@@ -65,7 +65,7 @@ Output: `MyDrive/toko_2k/toko_2k.mp4`, with the narration + sound design mix.
 - Flat fills only: no grain, dither, gradients, glows, vignettes, or shadows.
 - Word-level timing from faster-whisper `small.en`, aligned to the supplied
   script (98% similarity), with every reveal keyed through `at()`.
-- Sound design: 62 P1 SFX cues + 9 BGM sections. Voice is normalized to -14 LUFS, BGM sits about -37 LUFS under it, and the final mix is -14.5 LUFS / -1.3 dBTP. See `sfx_spotting_sheet.md` and `assets/audio/`.
+- Sound design: 75 cues (62 P1 + 13 P2) + 9 BGM sections. Voice is normalized to -14 LUFS, BGM sits about -37 LUFS under it, and the final mix is -14.5 LUFS / -1.3 dBTP. See `sfx_spotting_sheet.md` and `assets/audio/`.
 
 The scenes are grouped by act:
 
