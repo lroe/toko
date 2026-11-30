@@ -25,6 +25,18 @@ Rebuild the sound mix from the source assets:
 /home/jeevankumar/.venvs/earshot/bin/python audio/mix.py
 ```
 
+## Scene review
+
+The local preview uses the shared engine at
+`/home/jeevankumar/Videos/VIDEO-ENGINE`. A floating **Review** button opens a
+panel where you can pause on a scene, write the fix, and add a note. Notes store
+the scene id, time, 30 fps frame, text and a canvas screenshot in `review/`.
+**Fix all** writes `review/fix_request.md` and starts the local coding agent;
+progress is streamed into the panel.
+
+The review UI is skipped for `?capture=1`, so the Colab renderer does not need
+the engine. A standalone clone can use any static server for the preview.
+
 **Controls:** space play/pause · ←/→ 5s · J/L 10s · S next scene · B previous
 scene · M mute · F fullscreen. Drag the scrubber to seek.
 
@@ -133,6 +145,7 @@ sfx_cues.json                 machine-readable cues
 assets/audio/                 source audio, BGM, SFX, credits
 audio/mix.py                  mix + mastering
 audio/prepare.py             voice/BGM/whoosh prep
+review/                      local review notes + shots (gitignored)
 preview/                      the live piece
 preview/js/kit.js             drawing kit
 preview/js/motifs.js          bespoke diagrams
