@@ -14,7 +14,15 @@ renderer is included. No MP4 was rendered locally.
 # open http://localhost:4173/
 ```
 
-The server supports HTTP Range, so seeking the 48 MB narration is instant.
+The server supports HTTP Range, so seeking the 48 MB mix is instant. The preview
+plays `audio_mix.wav`; `audio.wav` is the untouched narration master.
+
+Rebuild the sound mix from the source assets:
+
+```bash
+/home/jeevankumar/.venvs/earshot/bin/python audio/prepare.py
+/home/jeevankumar/.venvs/earshot/bin/python audio/mix.py
+```
 
 **Controls:** space play/pause · ←/→ 5s · J/L 10s · S next scene · B previous
 scene · M mute · F fullscreen. Drag the scrubber to seek.
@@ -42,7 +50,7 @@ Open `render_2k_colab.ipynb` in Google Colab. The notebook:
 - resumes from completed chunks after a disconnect;
 - streams frame/fps/ETA progress while it runs.
 
-Output: `MyDrive/toko_2k/toko_2k.mp4`, with narration only.
+Output: `MyDrive/toko_2k/toko_2k.mp4`, with the narration + sound design mix.
 
 ## What is in the frame
 
@@ -56,7 +64,7 @@ Output: `MyDrive/toko_2k/toko_2k.mp4`, with narration only.
 - Flat fills only: no grain, dither, gradients, glows, vignettes, or shadows.
 - Word-level timing from faster-whisper `small.en`, aligned to the supplied
   script (98% similarity), with every reveal keyed through `at()`.
-- Narration only. No music, no SFX.
+- Sound design: 62 P1 SFX cues + 9 BGM sections. Voice is normalized to -14 LUFS, BGM sits about -37 LUFS under it, and the final mix is -14.5 LUFS / -1.3 dBTP. See `sfx_spotting_sheet.md` and `assets/audio/`.
 
 The scenes are grouped by act:
 
@@ -112,12 +120,18 @@ Code: `swiss-ai/parity-aware-bpe`.
 ```
 audio.wav                     supplied narration
 voiceover.txt                 supplied script
+audio_mix.wav                 voice + BGM + SFX preview mix
 visualguide.txt               supplied visual brief
 align.py                      whisper → script alignment
 whisper_words.json            faster-whisper word timings
 render/render-2k.mjs          2K frame renderer + ffmpeg pipe
 render_2k_colab.ipynb         Colab render notebook
 SCENEMAP.md                   59-scene map
+sfx_spotting_sheet.md         SFX/BGM cue sheet
+sfx_cues.json                 machine-readable cues
+assets/audio/                 source audio, BGM, SFX, credits
+audio/mix.py                  mix + mastering
+audio/prepare.py             voice/BGM/whoosh prep
 preview/                      the live piece
 preview/js/kit.js             drawing kit
 preview/js/motifs.js          bespoke diagrams
@@ -135,7 +149,7 @@ stills/                       review stills
 - Start + 0.4s stills for every scene, reviewed.
 - Midpoint stills for every scene, reviewed.
 - Audio play/seek at 0/300/600/900/1003: canvas and audio follow.
-- Narration source hash unchanged; preview plays `audio.wav` directly.
+- Mix: 24 kHz mono, 1004.82 s, -14.5 LUFS, -1.3 dBTP; voice -14.8 LUFS, BGM -36.9 LUFS.
 - Canvas at 2K; background checked at 1:1 for flat `#282A36`.
 - Mobile portrait player checked at 390×844; controls fit and the canvas
   letterboxes.

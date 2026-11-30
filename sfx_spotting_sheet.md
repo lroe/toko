@@ -157,6 +157,15 @@
 | Story Foley | typing, phone buzz, wheel spin, marker draw, cup | 0.3–10 s | only when the physical metaphor is on screen |
 | BGM | warm ambient electronic/synth pulse, no drums, no lead vocal | 27–59 s loops | duck 6 dB; thin/drop in tension; swell on resolution |
 
+## Rendered result (test mix)
+
+- Voice: `audio/voice_norm.wav`, **-14.8 LUFS**, true peak -0.8 dBTP.
+- BGM stem: **-36.9 LUFS**, peak -19.2 dBFS.
+- SFX stem: peak **-11.3 dBFS**, RMS -43.3 dBFS; UI bus carries **+2 dB** over the listed targets.
+- Final `audio_mix.wav`: **-14.5 LUFS**, **-1.3 dBTP**, 24 kHz mono, 1004.82 s.
+- Test reel: 80 s from 0–20, 300–320, 756–776, 940–960; 2560×1440, 30 fps, H.264/AAC. Audio correlation against the master at each segment: **1.000**.
+- The current preview loads `audio_mix.wav?v=8`.
+
 ## Source and render plan
 
 1. **Asset acquisition** — Openverse CC0/PDM for real Foley and BGM loops; earshot locally for soft UI, chimes, thuds, clicks, risers and whoosh layers. Openverse anonymous API is enough for this volume. Every file gets a `metadata.json` entry and a credit line.

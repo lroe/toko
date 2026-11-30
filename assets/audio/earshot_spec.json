@@ -1,0 +1,19 @@
+{
+  "format": "wav",
+  "mono": true,
+  "lufs": -20,
+  "sounds": [
+    {"name": "ui_marimba_pluck", "want": "a soft wooden marimba pluck, single note, dry, muted, short, no reverb, no music", "dur": 0.18, "axes": {"bright": -0.3, "hard": -0.2, "ring": -0.4}},
+    {"name": "ui_click_muted", "want": "a muted mechanical click, soft, dry, 60 ms, no reverb", "dur": 0.10, "axes": {"bright": -0.4, "hard": -0.3}},
+    {"name": "ui_tick_soft", "want": "a very soft wooden tick, quiet, dry, 50 ms", "dur": 0.08, "axes": {"bright": -0.5, "hard": -0.4}},
+    {"name": "ui_latch", "want": "a soft latch click, muted, dry, 120 ms, no reverb", "dur": 0.16, "axes": {"bright": -0.3, "hard": -0.2}},
+    {"name": "success_chime2", "want": "a warm muted two-note chime on felt piano, soft, no reverb, no music", "dur": 0.9, "axes": {"bright": -0.5, "ring": 0.2}},
+    {"name": "error_thud", "want": "a low dull thud, soft, no reverb, no music", "dur": 0.35, "axes": {"bright": -0.8, "size": 0.2, "hard": -0.4}},
+    {"name": "error_crackle", "want": "muted vinyl crackle, soft, 400 ms, no music", "dur": 0.4, "axes": {"bright": -0.6}},
+    {"name": "coin_soft", "want": "a small warm coin click, muted, dry, no music", "dur": 0.25, "axes": {"bright": -0.4}},
+    {"name": "riser_soft", "want": "a soft airy riser, dark, no melody, no music", "dur": 1.2, "axes": {"bright": -0.5, "motion": 0.8}},
+    {"name": "boom_low", "want": "a low soft cinematic boom, no music, no reverb", "dur": 1.2, "axes": {"bright": -0.7, "size": 0.4}},
+    {"name": "cup_soft", "want": "a small ceramic cup clink, soft, dry, no reverb", "dur": 0.35, "axes": {"bright": -0.3}},
+    {"name": "scratch_soft", "want": "a short soft paper scratch, dry, no music", "dur": 0.3, "axes": {"bright": -0.3}}
+  ]
+}

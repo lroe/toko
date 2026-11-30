@@ -24,7 +24,7 @@ const hoverTime = document.getElementById('hoverTime');
 const errorEl = document.getElementById('error');
 
 const audio = new Audio();
-audio.src = '../audio.wav?v=7';
+audio.src = '../audio_mix.wav?v=8';
 audio.preload = 'auto';
 
 let ready = false;

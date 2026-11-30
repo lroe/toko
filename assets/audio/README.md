@@ -19,28 +19,33 @@ metadata/credit entry.
 
 | File | Role | Source | Query / prompt | Status |
 |---|---|---|---|---|
-| `ui_marimba_pluck.wav` | UI pluck | earshot (local) | "soft wooden marimba pluck, dry, muted, short, no reverb, 120 ms" | planned |
-| `ui_click_muted.wav` | UI click | earshot | "muted mechanical click, soft, dry, 60 ms" | planned |
-| `ui_pop_bubble.wav` | UI pop | Openverse: Bubble Pop — Mafon2 | `bubble pop` · CC0 · https://freesound.org/people/Mafon2/sounds/253956 | planned |
-| `ui_tick_soft.wav` | UI tick | earshot | "soft wooden tick, quiet, dry, 50 ms" | planned |
-| `ui_latch.wav` | UI latch | earshot | "soft latch click, muted, dry, 120 ms" | planned |
-| `success_chime2.wav` | Success | earshot | "warm muted two-note chime, felt piano, no reverb, 900 ms" | planned |
-| `error_thud.wav` | Error | earshot | "low dull thud, soft, no reverb, 250 ms" | planned |
-| `error_crackle.wav` | Error texture | earshot | "muted vinyl crackle, soft, 400 ms" | planned |
-| `tension_stopwatch.wav` | Tension | Openverse: Stopwatch Ticking I — Kevin.Gamble.Audio | `stopwatch tick` · CC0 · https://freesound.org/people/Kevin.Gamble.Audio/sounds/674233 | planned |
-| `trans_whoosh_soft.wav` | Transition | Openverse layers: qubodup / Kinoton / moogy73 | `whoosh` + `low whoosh` · CC0 · 60007 / 427823 / 425700 | planned |
-| `trans_paper_slide.wav` | Transition/Foley | Openverse: Paper slide — Kingofgamers_cz | `paper slide` · CC0 · https://freesound.org/people/Kingofgamers_cz/sounds/352914 | planned |
-| `foley_typing.wav` | Story Foley | Openverse: typing on a laptop keyboard — supersnd | `typing laptop` · CC0 · https://freesound.org/people/supersnd/sounds/215744 | planned |
-| `foley_cup.wav` | Story Foley | earshot | "small ceramic cup clink, soft, dry, 300 ms" | planned |
-| `foley_marker.wav` | Story Foley | Openverse: Sharpie marker drawing circle 01 — elliott.klein | `marker drawing` · CC0 · https://freesound.org/people/elliott.klein/sounds/321137 | planned |
-| `foley_phone_buzz.wav` | Story Foley | Openverse: phone short buzz — richwise | `phone short buzz` · CC0 · https://freesound.org/people/richwise/sounds/476836 | planned |
-| `foley_wheel.wav` | Story Foley | Openverse: Wheel Spin Click Slow Down — pooky1 | `wheel spin click` · CC0 · https://freesound.org/people/pooky1/sounds/398235 | planned |
-| `riser_soft.wav` | Transition | earshot | "soft airy riser, dark, no melody, 1.5 s" | planned |
-| `boom_low.wav` | Impact | earshot | "low soft cinematic boom, no music, 1.2 s" | planned |
+| `ui_marimba_pluck.wav` | UI pluck | earshot (local) | "soft wooden marimba pluck, dry, muted, short, no reverb, 120 ms" | acquired |
+| `ui_click_muted.wav` | UI click | earshot | "muted mechanical click, soft, dry, 60 ms" | acquired |
+| `ui_pop_bubble.wav` | UI pop | Openverse: Bubble Pop — Mafon2 | `bubble pop` · CC0 · https://freesound.org/people/Mafon2/sounds/253956 | acquired |
+| `ui_tick_soft.wav` | UI tick | earshot | "soft wooden tick, quiet, dry, 50 ms" | acquired |
+| `ui_latch.wav` | UI latch | earshot | "soft latch click, muted, dry, 120 ms" | acquired |
+| `success_chime2.wav` | Success | earshot | "warm muted two-note chime, felt piano, no reverb, 900 ms" | acquired |
+| `error_thud.wav` | Error | earshot | "low dull thud, soft, no reverb, 250 ms" | acquired |
+| `error_crackle.wav` | Error texture | earshot | "muted vinyl crackle, soft, 400 ms" | acquired |
+| `tension_stopwatch.wav` | Tension | Openverse: Stopwatch Ticking I — Kevin.Gamble.Audio | `stopwatch tick` · CC0 · https://freesound.org/people/Kevin.Gamble.Audio/sounds/674233 | acquired |
+| `trans_whoosh_soft.wav` | Transition | Openverse layers: qubodup / Kinoton / moogy73 | `whoosh` + `low whoosh` · CC0 · 60007 / 427823 / 425700 | acquired |
+| `trans_paper_slide.wav` | Transition/Foley | Openverse: Paper slide — Kingofgamers_cz | `paper slide` · CC0 · https://freesound.org/people/Kingofgamers_cz/sounds/352914 | acquired |
+| `foley_typing.wav` | Story Foley | Openverse: typing on a laptop keyboard — supersnd | `typing laptop` · CC0 · https://freesound.org/people/supersnd/sounds/215744 | acquired |
+| `foley_cup.wav` | Story Foley | earshot | "small ceramic cup clink, soft, dry, 300 ms" | acquired |
+| `foley_marker.wav` | Story Foley | Openverse: Sharpie marker drawing circle 01 — elliott.klein | `marker drawing` · CC0 · https://freesound.org/people/elliott.klein/sounds/321137 | acquired |
+| `foley_phone_buzz.wav` | Story Foley | Openverse: phone short buzz — richwise | `phone short buzz` · CC0 · https://freesound.org/people/richwise/sounds/476836 | acquired |
+| `foley_wheel.wav` | Story Foley | Openverse: Wheel Spin Click Slow Down — pooky1 | `wheel spin click` · CC0 · https://freesound.org/people/pooky1/sounds/398235 | acquired |
+| `riser_soft.wav` | Transition | earshot | "soft airy riser, dark, no melody, 1.5 s" | acquired |
+| `boom_low.wav` | Impact | earshot | "low soft cinematic boom, no music, 1.2 s" | acquired |
 | `scratch_soft.wav` | Metaphor | earshot/Openverse | "soft short scratch / paper slide, dry" | placeholder |
 
 The phone, marker, wheel, cup and typing sounds are the only literal story
 Foley. They are used once or twice, not as a bed.
+
+**Acquisition status (2026-11-30):** all P1 assets are in place. Earshot files
+were generated locally; Openverse files were downloaded as CC0 and converted to
+24 kHz mono; BGM was normalized to about -30 LUFS. `scratch_soft.wav` is still a
+generated placeholder.
 
 ## BGM candidates
 

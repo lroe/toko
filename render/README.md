@@ -1,16 +1,23 @@
 # 2K renderer
 
-Renders the live canvas at **2560×1440, 30 fps** and muxes `audio.wav`. No frame
+Renders the live canvas at **2560×1440, 30 fps** and muxes `audio_mix.wav`. No frame
 dump: each JPEG frame is piped straight into ffmpeg. Chunks are written and
 copied to Google Drive as they finish, so a Colab disconnect costs at most one
 20-second chunk.
+
+## Build the mix
+
+```bash
+python audio/prepare.py
+python audio/mix.py
+```
 
 ## Local test
 
 ```bash
 node render/render-2k.mjs \
   --url http://127.0.0.1:4173/preview/ \
-  --audio audio.wav \
+  --audio audio_mix.wav \
   --work-dir /tmp/toko_render \
   --chrome-path /path/to/chrome \
   --fps 30 --width 2560 --height 1440 \
@@ -22,7 +29,7 @@ node render/render-2k.mjs \
 ```bash
 node render/render-2k.mjs \
   --url http://127.0.0.1:4173/preview/ \
-  --audio audio.wav \
+  --audio audio_mix.wav \
   --work-dir /content/toko_render \
   --drive-dir /content/drive/MyDrive/toko_2k \
   --chrome-path /root/.cache/ms-playwright/chromium-*/chrome-linux*/chrome \
@@ -31,7 +38,8 @@ node render/render-2k.mjs \
 ```
 
 `--chunk-frames 600` is 20 seconds at 30 fps. The final output is
-`toko_2k.mp4` in the work and Drive directories.
+`toko_2k.mp4` in the work and Drive directories. Use `--start` and `--duration`
+for a test segment; the audio is trimmed to the same range.
 
 ## Progress
 

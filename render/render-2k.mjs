@@ -44,6 +44,9 @@ const FPS = Number(args.fps || 30);
 const WIDTH = Number(args.width || 2560);
 const HEIGHT = Number(args.height || 1440);
 const DURATION = Number(args.duration || 1004.82);
+const START = Number(args.start || 0);
+const START_FRAME = Math.round(START * FPS);
+const OUTPUT_NAME = String(args['output-name'] || 'toko_2k.mp4');
 const CHUNK_FRAMES = Number(args['chunk-frames'] || 600);
 const TOTAL_FRAMES = Math.ceil(DURATION * FPS);
 const CHUNK_COUNT = Math.ceil(TOTAL_FRAMES / CHUNK_FRAMES);
@@ -59,8 +62,8 @@ const chunksDir = path.join(WORK, 'chunks');
 const driveChunksDir = DRIVE ? path.join(DRIVE, 'chunks') : null;
 const concatPath = path.join(WORK, 'concat.txt');
 const silentVideo = path.join(WORK, 'video_noaudio.mp4');
-const finalLocal = path.join(WORK, 'toko_2k.mp4');
-const finalDrive = DRIVE ? path.join(DRIVE, 'toko_2k.mp4') : null;
+const finalLocal = path.join(WORK, OUTPUT_NAME);
+const finalDrive = DRIVE ? path.join(DRIVE, OUTPUT_NAME) : null;
 const statePath = path.join(WORK, 'render_state.json');
 const progressPath = path.join(WORK, 'progress.json');
 const driveStatePath = DRIVE ? path.join(DRIVE, 'render_state.json') : null;
@@ -138,6 +141,7 @@ function runFfmpeg(argv, { captureStderr = true, stdin = 'ignore' } = {}) {
 async function renderChunk(i, page) {
   const startFrame = i * CHUNK_FRAMES;
   const endFrame = Math.min(TOTAL_FRAMES, startFrame + CHUNK_FRAMES);
+  const startLocal = startFrame;
   const name = `chunk_${String(i).padStart(4, '0')}.mp4`;
   const localPath = path.join(chunksDir, name);
   const drivePath = driveChunksDir ? path.join(driveChunksDir, name) : null;
@@ -192,7 +196,7 @@ async function renderChunk(i, page) {
   try {
     for (let frame = startFrame; frame < endFrame; frame += 1) {
       currentFrame = frame;
-      const t = frame / FPS;
+      const t = (START_FRAME + frame) / FPS;
       const dataUrl = await page.evaluate((time) => {
         window.__drawAt(time);
         const canvas = document.querySelector('#stage');
@@ -225,6 +229,7 @@ async function renderChunk(i, page) {
           eta: humanDuration(remaining / Math.max(overallFps, 0.001)),
           chunk_progress: Number(((doneFrames / (endFrame - startFrame)) * 100).toFixed(1)),
           chunk_frames: endFrame - startFrame,
+          start: START,
         });
       }
     }
@@ -278,7 +283,7 @@ async function concatAndMux() {
   emit({ status: 'encoding', message: 'muxing narration', frame: TOTAL_FRAMES, total_frames: TOTAL_FRAMES }, { drive: true });
   const mux = runFfmpeg([
     '-hide_banner', '-loglevel', 'error', '-y',
-    '-i', silentVideo, '-i', AUDIO,
+    '-i', silentVideo, '-ss', String(START), '-t', String(DURATION), '-i', AUDIO,
     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
     '-shortest', '-movflags', '+faststart', finalLocal,
   ]);
@@ -311,7 +316,7 @@ async function main() {
 
   const prior = readJson(statePath) || (driveStatePath ? readJson(driveStatePath) : null);
   if (prior && !FORCE) {
-    if (Number(prior.fps) !== FPS || Number(prior.width) !== WIDTH || Number(prior.height) !== HEIGHT || Number(prior.total_frames) !== TOTAL_FRAMES) {
+    if (Number(prior.fps) !== FPS || Number(prior.width) !== WIDTH || Number(prior.height) !== HEIGHT || Number(prior.total_frames) !== TOTAL_FRAMES || Number(prior.start || 0) !== START) {
       throw new Error(`render state mismatch: ${JSON.stringify(prior)}. Pass --force to start over.`);
     }
   }
@@ -321,6 +326,7 @@ async function main() {
     height: HEIGHT,
     duration: DURATION,
     total_frames: TOTAL_FRAMES,
+    start: START,
     chunk_frames: CHUNK_FRAMES,
     chunks: CHUNK_COUNT,
     audio: AUDIO,
@@ -334,6 +340,7 @@ async function main() {
     message: 'launching Chromium',
     frame: 0,
     total_frames: TOTAL_FRAMES,
+    start: START,
     chunks: CHUNK_COUNT,
     fps_target: FPS,
     width: WIDTH,

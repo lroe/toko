@@ -1,0 +1,185 @@
+{
+ "theme": null,
+ "format": "wav",
+ "formats": [
+  "wav"
+ ],
+ "sounds": [
+  {
+   "name": "ui_marimba_pluck",
+   "file": "ui_marimba_pluck.wav",
+   "files": [
+    "ui_marimba_pluck.wav"
+   ],
+   "sound": "mallet/marimba",
+   "dur_s": 0.18,
+   "lufs_max": -25.0,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "ui_click_muted",
+   "file": "ui_click_muted.wav",
+   "files": [
+    "ui_click_muted.wav"
+   ],
+   "sound": "switch/small",
+   "dur_s": 0.195,
+   "lufs_max": -29.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "ui_tick_soft",
+   "file": "ui_tick_soft.wav",
+   "files": [
+    "ui_tick_soft.wav"
+   ],
+   "sound": "tick/soft",
+   "dur_s": 0.042,
+   "lufs_max": -32.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 4,
+    "recording": "recording 1 of 4"
+   }
+  },
+  {
+   "name": "ui_latch",
+   "file": "ui_latch.wav",
+   "files": [
+    "ui_latch.wav"
+   ],
+   "sound": "door/close",
+   "dur_s": 0.524,
+   "lufs_max": -26.0,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "success_chime2",
+   "file": "success_chime2.wav",
+   "files": [
+    "success_chime2.wav"
+   ],
+   "sound": "error/fall",
+   "dur_s": 0.425,
+   "lufs_max": -23.0,
+   "loop": false,
+   "ok": true,
+   "pitch": "A3"
+  },
+  {
+   "name": "error_thud",
+   "file": "error_thud.wav",
+   "files": [
+    "error_thud.wav"
+   ],
+   "sound": "thump/soft",
+   "dur_s": 0.087,
+   "lufs_max": -23.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 3,
+    "of": 8,
+    "recording": "recording 3 of 8"
+   }
+  },
+  {
+   "name": "error_crackle",
+   "file": "error_crackle.wav",
+   "files": [
+    "error_crackle.wav"
+   ],
+   "sound": "crackle/vinyl",
+   "dur_s": 0.4,
+   "lufs_max": -37.1,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "coin_soft",
+   "file": "coin_soft.wav",
+   "files": [
+    "coin_soft.wav"
+   ],
+   "sound": "coin/bright",
+   "dur_s": 0.25,
+   "lufs_max": -23.0,
+   "loop": false,
+   "ok": true,
+   "pitch": "B5"
+  },
+  {
+   "name": "riser_soft",
+   "file": "riser_soft.wav",
+   "files": [
+    "riser_soft.wav"
+   ],
+   "sound": "rise/air",
+   "dur_s": 1.16,
+   "lufs_max": -23.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 4,
+    "recording": "recording 1 of 4"
+   }
+  },
+  {
+   "name": "boom_low",
+   "file": "boom_low.wav",
+   "files": [
+    "boom_low.wav"
+   ],
+   "sound": "boom/deep",
+   "dur_s": 0.326,
+   "lufs_max": -20.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "cup_soft",
+   "file": "cup_soft.wav",
+   "files": [
+    "cup_soft.wav"
+   ],
+   "sound": "glass/clink",
+   "dur_s": 0.798,
+   "lufs_max": -26.0,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "scratch_soft",
+   "file": "scratch_soft.wav",
+   "files": [
+    "scratch_soft.wav"
+   ],
+   "sound": "paper/rip",
+   "dur_s": 0.655,
+   "lufs_max": -28.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 3,
+    "recording": "recording 2 of 3"
+   }
+  }
+ ]
+}

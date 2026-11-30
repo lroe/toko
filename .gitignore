@@ -9,3 +9,13 @@ skill_original.md
 skill.md
 .gemini_key
 .env
+review/
+audio_mix.wav
+audio/voice_norm.wav
+audio/_*.wav
+assets/audio/bgm_prepared/
+assets/audio/sfx/trans_whoosh_soft.wav
+assets/audio/sfx/trans_whoosh_act.wav
+audio/mix_report.json
+__pycache__/
+*.pyc
