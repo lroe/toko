@@ -2,7 +2,8 @@
 
 A 16:45 word-synced explainer about tokenization fairness, built as a live
 Canvas 2D piece. The localhost preview is the master; an optional 2K Colab
-renderer is included. No MP4 was rendered locally.
+renderer is included. No full MP4 was rendered locally; an 80-second 2K test
+reel is in `review/test_reel_80s.mp4`.
 
 
 ![preview](docs/poster.png)
